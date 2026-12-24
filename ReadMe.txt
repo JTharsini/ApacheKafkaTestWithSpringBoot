@@ -20,3 +20,16 @@ dependencies: Spring Web, Spring for Apache Kafka, Spring Boot DevTools
 -Kafka will store data in binary=> need to specify serializer in yaml file
 
 https://youtu.be/gpx7smdUkgU?si=_khby6VD31APHhaW
+
+my part:
+-Added compose.yml
+-composing image for producer and consumer happening inside compose.yml file.
+
+-docker compose up -d
+-docker login -u jeyatharsini
+-docker compose build producer consumer
+-docker tag apachekafkatestwithspringboot-producer:latest jeyatharsini/producer:latest
+-docker tag apachekafkatestwithspringboot-consumer:latest jeyatharsini/consumer:latest
+-docker push jeyatharsini/producer:latest
+-docker push jeyatharsini/consumer:latest
+-docker compose down
