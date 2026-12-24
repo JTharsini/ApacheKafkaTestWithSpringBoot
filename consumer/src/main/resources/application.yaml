@@ -16,3 +16,9 @@ spring:
           json:
             trusted:
               packages: com.jeya.consumer.model
+            use:
+              type:
+                headers: false
+            value:
+              default:
+                type: com.jeya.consumer.model.Course
