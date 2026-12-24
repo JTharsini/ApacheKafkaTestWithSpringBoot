@@ -17,3 +17,4 @@ and edit server2.properties.
 -get details about available topics: kafka-topics.bat --list --bootstrap-server localhost:9092
 -create spring boot application:
 dependencies: Spring Web, Spring for Apache Kafka, Spring Boot DevTools
+-Kafka will store data in binary=> need to specify serializer in yaml file
