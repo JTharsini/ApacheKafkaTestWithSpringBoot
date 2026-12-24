@@ -20,8 +20,7 @@ dependencies: Spring Web, Spring for Apache Kafka, Spring Boot DevTools
 -Kafka will store data in binary=> need to specify serializer in yaml file
 
 https://youtu.be/gpx7smdUkgU?si=_khby6VD31APHhaW
-
-my part:
+-------------------------
 -Added compose.yml
 -composing image for producer and consumer happening inside compose.yml file.
 
@@ -33,3 +32,25 @@ my part:
 -docker push jeyatharsini/producer:latest
 -docker push jeyatharsini/consumer:latest
 -docker compose down
+
+Docker compose application uses KRaft (Kafka Raft) — not ZooKeeper.
+Evidence in compose.yml:
+- KAFKA_PROCESS_ROLES: controller on controller-1 and controller-2, and KAFKA_PROCESS_ROLES: broker on broker-1 (dedicated KRaft roles).
+- KAFKA_CONTROLLER_QUORUM_VOTERS: 1@controller-1:9091,2@controller-2:9092 with KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER — the controllers form the KRaft metadata quorum.
+- There is no ZooKeeper service or KAFKA_ZOOKEEPER_CONNECT anywhere in the file; it uses the official apache/kafka:latest image directly in KRaft mode.
+original local Windows setup use ZooKeeper (zookeeper-server-start.bat + kafka-server-start.bat), but the Docker Compose stack does not.
+
+-----------------
+kraft usage manually:
+ config\kraft\server.properties is already set up for a single combined broker + controller on localhost:9092
+-C:\kafka\kafka_2.13-3.9.0\config\kraft\server.properties and change log.dirs to a Windows path (optionally set num.partitions=4):
+log.dirs=C:/kafka/kraft-combined-logs
+-Generate a cluster ID:
+C:\kafka\kafka_2.13-3.9.0\bin\windows\kafka-storage.bat random-uuid: 
+example generated cluster id: cf885SudS96tHbXgFtelSQ
+-Format the log directory once (replace <CLUSTER_ID> with the UUID:
+C:\kafka\kafka_2.13-3.9.0\bin\windows\kafka-storage.bat format --standalone -t cf885SudS96tHbXgFtelSQ -c C:\kafka\kafka_2.13-3.9.0\config\kraft\server.properties
+-Start Kafka:
+C:\kafka\kafka_2.13-3.9.0\bin\windows\kafka-server-start.bat C:\kafka\kafka_2.13-3.9.0\config\kraft\server.properties
+-Create the jeya topic used by the producer/consumer (in another terminal):
+C:\kafka\kafka_2.13-3.9.0\bin\windows\kafka-topics.bat --create --if-not-exists --topic jeya --bootstrap-server localhost:9092 --partitions 4 --replication-factor 1
