@@ -12,7 +12,7 @@ public class KafkaController {
     @Autowired
     private KafkaConsumerService kafkaConsumerService;
 
-    @PostMapping("/get-course")
+    @GetMapping("/get-course")
     public ResponseEntity<String> getCourse()
     {
         String response = kafkaConsumerService.getMessage();
