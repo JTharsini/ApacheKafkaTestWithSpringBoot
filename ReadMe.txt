@@ -18,3 +18,5 @@ and edit server2.properties.
 -create spring boot application:
 dependencies: Spring Web, Spring for Apache Kafka, Spring Boot DevTools
 -Kafka will store data in binary=> need to specify serializer in yaml file
+
+https://youtu.be/gpx7smdUkgU?si=_khby6VD31APHhaW
