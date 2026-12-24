@@ -54,3 +54,14 @@ C:\kafka\kafka_2.13-3.9.0\bin\windows\kafka-storage.bat format --standalone -t c
 C:\kafka\kafka_2.13-3.9.0\bin\windows\kafka-server-start.bat C:\kafka\kafka_2.13-3.9.0\config\kraft\server.properties
 -Create the jeya topic used by the producer/consumer (in another terminal):
 C:\kafka\kafka_2.13-3.9.0\bin\windows\kafka-topics.bat --create --if-not-exists --topic jeya --bootstrap-server localhost:9092 --partitions 4 --replication-factor 1
+
+in docker execution:
+      SPRING_KAFKA_CONSUMER_PROPERTIES_SPRING_JSON_USE_TYPE_HEADERS: "false"
+      SPRING_KAFKA_CONSUMER_PROPERTIES_SPRING_JSON_VALUE_DEFAULT_TYPE: com.jeya.consumer.model.Course
+does thing by:
+            use:
+              type:
+                headers: false
+            value:
+              default:
+                type: com.jeya.consumer.model.Course
