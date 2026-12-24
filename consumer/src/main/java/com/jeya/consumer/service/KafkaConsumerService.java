@@ -1,18 +1,23 @@
 package com.jeya.consumer.service;
 
 import com.jeya.consumer.model.Course;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.kafka.annotation.KafkaListener;
+import org.springframework.stereotype.Service;
 
+@Service
 public class KafkaConsumerService {
-    // send the data to kafka: kafka template
-    @Autowired
-    private KafkaTemplate<String, Course> kafkaTemplate;
-
-    public String sendMessage(Course course)
+    private String message;
+    // receive the data from kafka: kafka listener
+    @KafkaListener(topics="jeya", groupId="course-group")
+    public Course receiveMessage(Course course)
     {
-        // send to partition named course
-        kafkaTemplate.send("jeya", "course", course);
-        return "Course message sent to Kafka server";
+        message = course + " got the data from Kafka";
+        System.out.println(message);
+        return course;
+    }
+
+    public String getMessage()
+    {
+        return message;
     }
 }

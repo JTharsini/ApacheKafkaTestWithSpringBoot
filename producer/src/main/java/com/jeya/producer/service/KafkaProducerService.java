@@ -3,7 +3,9 @@ package com.jeya.producer.service;
 import com.jeya.producer.model.Course;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.stereotype.Service;
 
+@Service
 public class KafkaProducerService {
     // send the data to kafka: kafka template
     @Autowired
